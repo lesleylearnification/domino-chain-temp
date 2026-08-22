@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DOMINO CHAIN — Reset V1</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main><section id="onboarding" class="onboarding">
+<div class="intro-card">
+<div class="intro-brand">DOMINO CHAIN</div>
+<h1>Keep the network moving.</h1>
+<p>Connect sites, move trucks where they're needed, and reshape routes as demand changes.</p>
+<div class="demo">
+<svg viewBox="0 0 620 250" aria-hidden="true">
+<circle class="dn" cx="105" cy="125" r="28"/><path class="dn" d="M310 90 L340 145 L280 145 Z"/><rect class="dn" x="487" y="98" width="56" height="56"/>
+<path class="dl d1" d="M133 125 L280 125"/><path class="dl d2" d="M340 125 L487 125"/>
+<g class="dt"><rect x="-17" y="-10" width="34" height="20" rx="4"/><circle r="4"/></g>
+<g class="dj"><rect x="80" y="166" width="10" height="10"/><rect x="94" y="166" width="10" height="10"/><rect x="108" y="166" width="10" height="10"/></g>
+</svg>
+<div class="demo-caption">BUILD → WATCH → SPOT PRESSURE → CHANGE THE NETWORK</div>
+</div>
+<div class="intro-actions"><button id="tutorialBtn" class="primary">PLAY QUICK TUTORIAL</button><button id="skipBtn">SKIP → START GAME</button></div>
+</div></section>
+<section id="tutorialOverlay" class="tutorial-overlay hidden">
+<div id="tutorialStage" class="tutorial-stage step1">
+<div class="tutorial-copy"><b id="tutorialStep">1 / 4</b><h2 id="tutorialTitle">Build routes.</h2><p id="tutorialText">Drag from one site through another to connect them.</p></div>
+<div class="tutorial-animation"><svg viewBox="0 0 620 250" aria-hidden="true">
+<circle class="dn" cx="105" cy="125" r="28"/><path class="dn" d="M310 90 L340 145 L280 145 Z"/><rect class="dn" x="487" y="98" width="56" height="56"/>
+<path id="tLine1" class="tl" d="M105 125 L310 125"/><path id="tLine2" class="tl" d="M310 125 L515 125"/>
+<g id="tTruck" class="tt"><rect x="-17" y="-10" width="34" height="20" rx="4"/><circle r="4"/></g>
+<g id="tJobs" class="tj"><rect x="90" y="166" width="11" height="11"/><rect x="106" y="166" width="11" height="11"/><rect x="122" y="166" width="11" height="11"/></g>
+</svg></div>
+<div class="tutorial-actions"><button id="tutorialSkip">SKIP</button><button id="tutorialNext" class="primary">NEXT</button></div>
+</div></section>
+<header>
+  <div><strong>DOMINO CHAIN</strong><small>Every move has a next move.</small></div>
+  <div class="bank" aria-label="Resources"><span>LINES <b id="lineBank">3</b></span><span>TRUCKS <b id="truckBank">3</b></span></div>
+</header>
+
+<div id="toast" aria-live="polite">Draw from one site through others to build a route.</div>
+
+<svg id="board" viewBox="0 0 1000 650" role="application" aria-label="Network sandbox">
+ <defs>
+  <filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <g id="routeLayer"></g>
+ <g id="jobLayer"></g>
+ <g id="truckLayer"></g><g id="effectLayer"></g>
+ <g id="nodeLayer"></g>
+ <path id="draft" class="draft"/>
+</svg>
+
+<div id="cause"><b>NETWORK</b><span id="causeText">Build the network.</span></div><div id="tools">
+ <button id="newLine">+ LINE</button>
+ <button id="truckTool">MOVE TRUCK</button>
+ <button id="deleteTool">DELETE</button>
+</div>
+<button id="reset">RESET</button>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
